@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soccer Cleats Selection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased font-inter">
+
+
+    <!-- Ukrainian Content -->
+    <div id="uk-content">
+        <!-- Головна сторінка -->
+        <header id="main" class="relative h-screen flex items-center justify-center text-white p-4 overflow-hidden">
+            <video autoplay muted loop poster="https://placehold.co/1920x1080/000000/FFFFFF.png?text=Soccer" class="absolute top-0 left-0 w-full h-full object-cover z-0">
+                <!-- ВСТАВТЕ ВАШЕ ВІДЕО ТУТ -->
+                <!-- Приклад: <source src="ваше_відео.mp4" type="video/mp4"> -->
+                <source src="assets/videos/main_background.mp4" type="video/mp4">
+               Your browser does not support the video tag.
+            </video>
+            <div class="absolute inset-0 bg-gray-900 opacity-60 z-0"></div>
+            <div class="relative z-10 text-center max-w-4xl mx-auto px-4">
+                <h1 class="text-4xl sm:text-6xl font-extrabold mb-4 animate-fade-in">Choose football shoes to suit your foot easily</h1>
+                <p class="text-lg sm:text-xl mb-8 opacity-90 animate-fade-in" style="animation-delay: 0.5s;">Find the perfect boots that will provide comfort and performance on the pitch.</p>
+                <a href="#calculator" class="inline-block bg-white text-gray-800 font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-200 transition-transform transform hover:scale-105 animate-fade-in" style="animation-delay: 1s;">Start selection</a>
+            </div>
+        </header>
+ 
+    <div class="container mx-auto bg-white p-8 rounded-xl shadow-lg">
+        <h1 class="text-3xl font-bold text-center mb-4 text-gray-800">Smart recommendation system powered by AI</h1>
+        <p class="text-center text-gray-600 mb-8">Uses Google Gemini API to search for shoe information online.</p>
+
+        <!-- Поле пошуку та кнопка -->
+        <div class="flex flex-col sm:flex-row gap-4 mb-8">
+            <input type="text" id="searchInput" placeholder="For example: 'Nike Mercurial Vapor 15'" class="flex-grow p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button id="searchButton" class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 transition-colors duration-200">
+                Find
+            </button>
+        </div>    
+
+        <!-- Калькулятор/Фільтр підбору -->
+        <section id="calculator" class="container mx-auto py-12">
+            <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-xl border-t border-gray-200">
+                <h2 class="text-3xl sm:text-4xl font-bold text-center mb-6 text-gray-900">Cleats Selection Calculator</h2>
+                <p class="text-center text-gray-600 mb-8">Enter your details to receive personalized recommendations.</p>
+                <form id="selection-form" class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="foot-length" class="block text-gray-700 font-semibold mb-1">Foot length (cm)</label>
+                            <input type="number" id="foot-length" name="foot-length" placeholder="For example, 26.5" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-300">
+                        </div>
+                        <div>
+                            <label for="foot-width" class="block text-gray-700 font-semibold mb-1">Foot width</label>
+                            <select id="foot-width" name="foot-width" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-300">
+                                <option value="">Select</option>
+                                <option value="narrow">Narrow (N/C) ~ 8.5 – 9 cm</option>
+                                <option value="medium">Medium (M/D) ~ 9 – 10 cm</option>
+                                <option value="wide">Wide (W/E) ~ 10 – 11 cm</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="foot-arch" class="block text-gray-700 font-semibold mb-1">Foot Rise - Circumference (for a foot length of ~25 cm)</label>
+                            <select id="foot-arch" name="foot-arch" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-300">
+                                <option value="">Select</option>
+                                <option value="low">Low (< 25.5 сm)</option>
+                                <option value="medium">Average (~25.5 – 26.5 сm)</option>
+                                <option value="high">High (> 26.5 сm)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="surface" class="block text-gray-700 font-semibold mb-1">Type of coating</label>
+                            <select id="surface" name="surface" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-300">
+                                <option value="">Select</option>
+                                <option value="grass">FG (Firm Ground) for hard grass</option>
+                                <option value="wet grass">SG (Soft Ground) for soft and moist soil</option>
+                                <option value="turf">AG (Artificial Grass) for modern artificial fields</option>
+                                <option value="hard surface">TF (Turf) centipedes for old-generation fields with short pile and a hard base, as well as for earth and snow</option>
+                                <option value="universal">MG (Multi-Ground) universal boots that combine FG and AG characteristics, suitable for different types of fields</option>
+                                <option value="indoor">IC/IN/IT (Indoor) futsal shoes for halls</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="budget" class="block text-gray-700 font-semibold mb-1">Budget</label>
+                            <select id="budget" name="budget" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-300">
+                                <option value="">Select</option>
+                                <option value="100">up to 100€</option>
+                                <option value="200">up to 300€</option>
+                                <option value="300+">300€+</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 rounded-full mt-4 shadow-lg hover:bg-blue-700 transition-transform transform hover:scale-105">Pick up</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Контейнер для результатів -->
+        <div id="resultsContainer" class="bg-gray-50 p-6 rounded-lg shadow-inner mt-8">
+            <p class="text-center text-gray-500">Your search results will appear here.</p>
+        </div>
+
+        <!-- Модальне вікно для завантаження -->
+        <div id="loadingModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white p-6 rounded-lg shadow-xl">
+                <div class="flex items-center space-x-2">
+                    <div class="w-4 h-4 rounded-full animate-pulse bg-blue-500"></div>
+                    <div class="w-4 h-4 rounded-full animate-pulse bg-blue-500 delay-150"></div>
+                    <div class="w-4 h-4 rounded-full animate-pulse bg-blue-500 delay-300"></div>
+                    <span class="text-gray-700 ml-4">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API key from the user. Note: In a real app, this should be handled securely on the server-side.
+        const apiKey = "AIzaSyBdGjiSOI0RwaXR1SFkBWOUSMwWCGzcSWQ";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const loadingModal = document.getElementById('loadingModal');
+        const selectionForm = document.getElementById('selection-form');
+
+        const footLengthInput = document.getElementById('foot-length');
+        const footWidthSelect = document.getElementById('foot-width');
+        const footArchSelect = document.getElementById('foot-arch');
+        const surfaceSelect = document.getElementById('surface');
+        const budgetSelect = document.getElementById('budget');
+
+        // Function to call the Gemini API and handle plain text response
+        async function fetchGeminiResults(query) {
+            loadingModal.classList.remove('hidden');
+            resultsContainer.innerHTML = ''; 
+
+            const systemPrompt = "Act as a footwear expert and recommend shoe models based on the user's criteria. Provide the names and extremely brief, catchy, and appealing descriptions in a simple list format with bolded model names. Focus on key selling points and benefits for the player. The descriptions should be no more than one short sentence each. Do not include any links or URLs, just the text. Do not add any text outside of the recommendations list.";
+            
+            const payload = {
+                contents: [{ parts: [{ text: query }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            const headers = {
+                'Content-Type': 'application/json'
+            };
+
+            let response;
+            try {
+                response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text || "No models were found for your query. Please try changing the settings.";
+                
+                displayRecommendations(text);
+
+            } catch (error) {
+                console.error("Error while executing API request:", error);
+                resultsContainer.innerHTML = `<p class="text-center text-red-500">An error occurred: ${error.message}. Please check your key or try again later. The specified parameters may not have found the right cleats.</p>`;
+            } finally {
+                loadingModal.classList.add('hidden');
+            }
+        }
+
+        // Function to display the fetched plain text results as cards with links
+        function displayRecommendations(text) {
+            const lines = text.split('\n');
+            let recommendations = [];
+            let currentModel = null;
+            let currentDescription = '';
+
+            lines.forEach(line => {
+                const boldMatch = line.match(/\*\*(.*?)\*\*/);
+                if (boldMatch) {
+                    if (currentModel) {
+                        recommendations.push({
+                            modelName: currentModel,
+                            description: currentDescription.trim()
+                        });
+                    }
+                    currentModel = boldMatch[1].trim();
+                    currentDescription = '';
+                } else if (currentModel) {
+                    currentDescription += line + ' ';
+                }
+            });
+
+            if (currentModel) {
+                recommendations.push({
+                    modelName: currentModel,
+                    description: currentDescription.trim()
+                });
+            }
+
+            if (recommendations.length === 0) {
+                resultsContainer.innerHTML = `<p class="text-center text-gray-500">No models were found for your query. Please try changing the settings.</p>`;
+                return;
+            }
+
+            resultsContainer.innerHTML = `
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Recommended models</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${recommendations.map(shoe => {
+                        const brandMatch = shoe.modelName.match(/^(Nike|Adidas|Puma|Under Armour|Mizuno|New Balance|Diadora|Joma|Lotto)/i);
+                        const brand = brandMatch ? brandMatch[1] : '';
+                        const searchUrl = `https://www.11teamsports.com/de-de/search?q=${encodeURIComponent(shoe.modelName)}`;
+                        return `
+                        <div class="bg-gray-100 rounded-xl p-6 shadow-md border-t border-gray-200 flex flex-col items-center text-center">
+                            <h4 class="text-xl font-bold text-gray-800 mb-2">${shoe.modelName}</h4>
+                            <p class="text-sm font-semibold text-gray-600 mb-4">${brand}</p>
+                            <p class="text-gray-700 text-sm mb-4">${shoe.description}</p>
+                            <a href="${searchUrl}" target="_blank" class="w-full inline-block text-center bg-blue-600 text-white font-semibold py-2 px-4 rounded-full shadow-md hover:bg-blue-700 transition-colors duration-200 mt-auto">
+                                Buy at 11teamsports
+                            </a>
+                        </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+
+        // Event listener for the simple search button
+        searchButton.addEventListener('click', () => {
+            const query = searchInput.value.trim();
+            if (query) {
+                fetchGeminiResults(query);
+            }
+        });
+
+        // Event listener for pressing 'Enter' in the simple search input
+        searchInput.addEventListener('keypress', (event) => {
+            if (event.key === 'Enter') {
+                searchButton.click();
+            }
+        });
+
+        // Event listener for the calculator form submission
+        selectionForm.addEventListener('submit', (event) => {
+            event.preventDefault(); // Запобігаємо перезавантаженню сторінки
+
+            const footLength = footLengthInput.value.trim();
+            const footWidth = footWidthSelect.value;
+            const footArch = footArchSelect.value;
+            const surface = surfaceSelect.value;
+            const budget = budgetSelect.value;
+
+            let queryParts = [];
+            if (footLength) { queryParts.push(`length ${footLength} cm`); }
+            if (footWidth) { queryParts.push(`foot width ${footWidthSelect.options[footWidthSelect.selectedIndex].text.toLowerCase()}`); }
+            if (footArch) { queryParts.push(`with ${footArchSelect.options[footArchSelect.selectedIndex].text.toLowerCase()}`); }
+            if (surface) { queryParts.push(`for covering ${surfaceSelect.options[surfaceSelect.selectedIndex].text.toLowerCase()}`); }
+            if (budget) { queryParts.push(`in the budget ${budget}`); }
+
+            if (queryParts.length > 0) {
+                const query = `Give 3 recommendations for football boots with the following parameters ${queryParts.join(', ')}.`;
+                fetchGeminiResults(query);
+            } else {
+                resultsContainer.innerHTML = `<p class="text-center text-red-500">Please fill in at least one selection field.</p>`;
+            }
+        });
+    </script>
+
+        <!-- Таблиці розмірів -->
+        <section id="size-charts-uk" class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-xl">
+                <h2 class="text-3xl sm:text-4xl font-bold text-center mb-6 text-gray-900">Size charts</h2>
+                <!-- Вкладки -->
+                <div class="flex justify-center mb-6 space-x-2 sm:space-x-4">
+                    <button class="size-tab-button uk-tab px-4 py-2 text-sm font-semibold rounded-full border-2 border-transparent bg-gray-200 text-gray-800 transition duration-300 active-tab-button" data-brand="adidas">Adidas</button>
+                    <button class="size-tab-button uk-tab px-4 py-2 text-sm font-medium rounded-full border-2 border-transparent text-gray-600 hover:bg-gray-100 transition duration-300" data-brand="nike">Nike</button>
+                    <button class="size-tab-button uk-tab px-4 py-2 text-sm font-medium rounded-full border-2 border-transparent text-gray-600 hover:bg-gray-100 transition duration-300" data-brand="joma">Joma</button>
+                    <button class="size-tab-button uk-tab px-4 py-2 text-sm font-medium rounded-full border-2 border-transparent text-gray-600 hover:bg-gray-100 transition duration-300" data-brand="puma">Puma</button>
+                </div>
+                <!-- Таблиці -->
+                <div id="size-table-container-uk" class="relative overflow-x-auto rounded-xl max-h-[500px] overflow-y-auto border border-gray-200">
+                    <table id="table-adidas-uk" class="w-full text-sm text-left border-collapse">
+                        <thead class="text-xs uppercase bg-gray-100 text-gray-700 sticky top-0 shadow-sm">
+                            <tr>
+                                <th class="py-3 px-6 border-b border-gray-200">EU</th>
+                                <th class="py-3 px-6 border-b border-gray-200">US</th>
+                                <th class="py-3 px-6 border-b border-gray-200">UK</th>
+                                <th class="py-3 px-6 border-b border-gray-200 text-blue-600">CM</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>32</td><td>1.5</td><td>1</td><td class="text-blue-600">16</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>32.5</td><td>2</td><td>1.5</td><td class="text-blue-600">16.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>33</td><td>2.5</td><td>2</td><td class="text-blue-600">17</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>33.5</td><td>3.5</td><td>2.5</td><td class="text-blue-600">18</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>34.5</td><td>4.5</td><td>3.5</td><td class="text-blue-600">19</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>35</td><td>5</td><td>4</td><td class="text-blue-600">20</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>35.5</td><td>5.5</td><td>4.5</td><td class="text-blue-600">20.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>36</td><td>6</td><td>5</td><td class="text-blue-600">21</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>36.5</td><td>6.5</td><td>5.5</td><td class="text-blue-600">22</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>37</td><td>7</td><td>6</td><td class="text-blue-600">22.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>38</td><td>7.5</td><td>6.5</td><td class="text-blue-600">23</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>38.5</td><td>8</td><td>7</td><td class="text-blue-600">23.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>39</td><td>8.5</td><td>7.5</td><td class="text-blue-600">24</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>40</td><td>9</td><td>8</td><td class="text-blue-600">25</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>40.5</td><td>9.5</td><td>8.5</td><td class="text-blue-600">25.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>41</td><td>10</td><td>9</td><td class="text-blue-600">26</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>42</td><td>10.5</td><td>9.5</td><td class="text-blue-600">26.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>42.5</td><td>11</td><td>10</td><td class="text-blue-600">27</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>43</td><td>11.5</td><td>10.5</td><td class="text-blue-600">28</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>44</td><td>12</td><td>11</td><td class="text-blue-600">28.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>44.5</td><td>12.5</td><td>11.5</td><td class="text-blue-600">29</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>45</td><td>13</td><td>12</td><td class="text-blue-600">30</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>46</td><td>13.5</td><td>12.5</td><td class="text-blue-600">31</td></tr>
+                        </tbody>
+                    </table>
+                    <table id="table-nike-uk" class="w-full text-sm text-left border-collapse hidden">
+                        <thead class="text-xs uppercase bg-gray-100 text-gray-700 sticky top-0 shadow-sm">
+                            <tr>
+                                <th class="py-3 px-6 border-b border-gray-200">EU</th>
+                                <th class="py-3 px-6 border-b border-gray-200">US</th>
+                                <th class="py-3 px-6 border-b border-gray-200">UK</th>
+                                <th class="py-3 px-6 border-b border-gray-200 text-blue-600">CM</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>38.5</td><td>6.5</td><td>5.5</td><td class="text-blue-600">24</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>39</td><td>7</td><td>6</td><td class="text-blue-600">24.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>40</td><td>7.5</td><td>6.5</td><td class="text-blue-600">25</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>40.5</td><td>8</td><td>7</td><td class="text-blue-600">25.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>41</td><td>8.5</td><td>7.5</td><td class="text-blue-600">26</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>42</td><td>9</td><td>8</td><td class="text-blue-600">26.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>42.5</td><td>9.5</td><td>8.5</td><td class="text-blue-600">27</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>43</td><td>10</td><td>9</td><td class="text-blue-600">27.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>44</td><td>10.5</td><td>9.5</td><td class="text-blue-600">28</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>44.5</td><td>11</td><td>10</td><td class="text-blue-600">28.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>45</td><td>11.5</td><td>10.5</td><td class="text-blue-600">29</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>46</td><td>12</td><td>11</td><td class="text-blue-600">29.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>47</td><td>12.5</td><td>11.5</td><td class="text-blue-600">30</td></tr>
+                        </tbody>
+                    </table>
+                    <table id="table-joma-uk" class="w-full text-sm text-left border-collapse hidden">
+                        <thead class="text-xs uppercase bg-gray-100 text-gray-700 sticky top-0 shadow-sm">
+                            <tr>
+                                <th class="py-3 px-6 border-b border-gray-200">EU</th>
+                                <th class="py-3 px-6 border-b border-gray-200">US</th>
+                                <th class="py-3 px-6 border-b border-gray-200">UK</th>
+                                <th class="py-3 px-6 border-b border-gray-200 text-blue-600">CM</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>25</td><td>8</td><td>7</td><td class="text-blue-600">15</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>26</td><td>9</td><td>8</td><td class="text-blue-600">16</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>27</td><td>10</td><td>9</td><td class="text-blue-600">17</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>28</td><td>11</td><td>10</td><td class="text-blue-600">18</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>29</td><td>12</td><td>11</td><td class="text-blue-600">19</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>30</td><td>13</td><td>12</td><td class="text-blue-600">20</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>31</td><td>1.5</td><td>13</td><td class="text-blue-600">20.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>32</td><td>2</td><td>13.5</td><td class="text-blue-600">21</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>33</td><td>3</td><td>2.5</td><td class="text-blue-600">22</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>34</td><td>3.5</td><td>3</td><td class="text-blue-600">22.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>35</td><td>4</td><td>3.5</td><td class="text-blue-600">23</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>36</td><td>4.5</td><td>4</td><td class="text-blue-600">23.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>37</td><td>5</td><td>4.5</td><td class="text-blue-600">24</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>38</td><td>5.5</td><td>5</td><td class="text-blue-600">24.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>39</td><td>6</td><td>5.5</td><td class="text-blue-600">25</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>40</td><td>7</td><td>6.5</td><td class="text-blue-600">25.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>41</td><td>8</td><td>7.5</td><td class="text-blue-600">26</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>42</td><td>8.5</td><td>8</td><td class="text-blue-600">27</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>43</td><td>9</td><td>8.5</td><td class="text-blue-600">27.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>44</td><td>9.5</td><td>9</td><td class="text-blue-600">28</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>45</td><td>10</td><td>9.5</td><td class="text-blue-600">29</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>46</td><td>11</td><td>10.5</td><td class="text-blue-600">30</td></tr>
+                        </tbody>
+                    </table>
+                    <table id="table-puma-uk" class="w-full text-sm text-left border-collapse hidden">
+                        <thead class="text-xs uppercase bg-gray-100 text-gray-700 sticky top-0 shadow-sm">
+                            <tr>
+                                <th class="py-3 px-6 border-b border-gray-200">EU</th>
+                                <th class="py-3 px-6 border-b border-gray-200">US</th>
+                                <th class="py-3 px-6 border-b border-gray-200">UK</th>
+                                <th class="py-3 px-6 border-b border-gray-200 text-blue-600">CM</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>38</td><td>6</td><td>5</td><td class="text-blue-600">24</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>38.5</td><td>6.5</td><td>5.5</td><td class="text-blue-600">24.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>39</td><td>7</td><td>6</td><td class="text-blue-600">25</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>40</td><td>7.5</td><td>6.5</td><td class="text-blue-600">25.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>40.5</td><td>8</td><td>7</td><td class="text-blue-600">26</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>41</td><td>8.5</td><td>7.5</td><td class="text-blue-600">26.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>42</td><td>9</td><td>8</td><td class="text-blue-600">27</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>42.5</td><td>9.5</td><td>8.5</td><td class="text-blue-600">27.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>43</td><td>10</td><td>9</td><td class="text-blue-600">28</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>44</td><td>10.5</td><td>9.5</td><td class="text-blue-600">28.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>44.5</td><td>11</td><td>10</td><td class="text-blue-600">29</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>45</td><td>11.5</td><td>10.5</td><td class="text-blue-600">29.5</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>46</td><td>12</td><td>11</td><td class="text-blue-600">30</td></tr>
+                            <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition"><td>46.5</td><td>12.5</td><td>11.5</td><td class="text-blue-600">30.5</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Поради та статті -->
+        <section id="articles-uk" class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-6 text-gray-900">Tips and articles</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-3xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <h3 class="font-bold text-xl mb-2">How to measure your foot correctly</h3>
+                    <p class="text-gray-600 text-sm">1.- Place a sheet of paper on a flat floor; 2.- Stand on it with your heel against a wall; 3.- Mark the tip of your longest toe; 4.- Measure from wall to mark in centimeters/inches; 5.- Repeat for the other foot (sizes may differ); 6.- Use the larger measurement for shoe sizing.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <h3 class="font-bold text-xl mb-2">Choosing boots for different surfaces</h3>
+                    <p class="text-gray-600 text-sm">● Firm Ground (FG) – Molded studs, natural grass. ● Soft Ground (SG) – Longer metal studs, wet/muddy grass. ● Artificial Ground (AG) – Many small studs, artificial turf. ● Astro Turf (TF) – Rubber soles with tiny studs, hard turf. ● Indoor (IC) – Flat rubber sole, indoor courts.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <h3 class="font-bold text-xl mb-2">Shoe care life hacks</h3>
+                    <p class="text-gray-600 text-sm">● Wet shoes – Stuff with newspaper, dry naturally (no heater). ● Bad odor – Sprinkle baking soda overnight. ● Scuffs – Use a white eraser or toothpaste to clean. ● Leather shoes – Condition with a little olive/coconut oil. ● Sneakers – Use toothbrush + mild soap for tough stains. ● Keep shape – Store with shoe trees or rolled socks.
+                </div>
+            </div>
+        </section>
+
+        <!-- Про сайт -->
+        <section id="about-uk" class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-6 text-gray-900">About the site</h2>
+            <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-xl text-center">
+                <p class="text-lg text-gray-700 leading-relaxed max-w-2xl mx-auto">
+                    This project was born out of personal pain. I myself found it incredibly difficult to find football boots that would perfectly fit the characteristics of my foot. The hours spent searching and trying on inspired me to create a simple and useful tool. I hope this site will help you save time and effort so you can enjoy the game.
+                </p>
+                <div class="mt-8 text-gray-600">
+                    <p class="font-bold">Contacts:</p>
+                    <p>Email: <a href="mailto:kovchikovana@gmail.com" class="text-blue-600 hover:underline">kovchikovana@gmail.com</a></p>
+                    <div class="flex justify-center mt-2 space-x-4">
+                        <a href="https://t.me/ivan_ggo" class="text-gray-700 hover:text-blue-600 hover:underline transition duration-300">Telegram</a>
+                        <a href="https://www.instagram.com/ivan_kovchikov/" class="text-gray-700 hover:text-blue-600 hover:underline transition duration-300">Instagram</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+
+
+    <footer class="bg-gray-900 text-white text-center py-6 mt-12">
+        <p class="text-sm opacity-70">&copy; 2025 Footwear Selection. All rights reserved.</p>
+    </footer>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const tabButtons = document.querySelectorAll(".size-tab-button");
+            const tables = document.querySelectorAll("#size-table-container-uk table");
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                // убрать активный класс со всех кнопок
+                tabButtons.forEach(b => b.classList.remove("active-tab-button"));
+
+                // добавить активный класс текущей
+                btn.classList.add("active-tab-button");
+
+                // скрыть все таблицы
+                tables.forEach(t => t.classList.add("hidden"));
+
+                // показать таблицу, которая соответствует кнопке
+                const target = document.querySelector(`#table-${btn.dataset.brand}-uk`);
+                if (target) target.classList.remove("hidden");
+            });
+        });
+    });
+</script>
+<script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const tabButtons = document.querySelectorAll(".size-tab-button");
+        const tables = document.querySelectorAll("#size-table-container-uk table");
+
+        tabButtons.forEach(btn => {
+          btn.addEventListener("click", () => {
+            // убрать активные классы со всех кнопок и вернуть серый фон
+            tabButtons.forEach(b => {
+              b.classList.remove("active-tab-button", "bg-blue-600", "text-white", "font-semibold");
+              b.classList.add("bg-gray-200", "text-gray-800");
+            });
+
+            // добавить активные классы к текущей
+            btn.classList.add("active-tab-button", "bg-blue-600", "text-white", "font-semibold");
+            btn.classList.remove("bg-gray-200", "text-gray-800");
+
+            // скрыть все таблицы
+            tables.forEach(t => t.classList.add("hidden"));
+
+            // показать выбранную таблицу
+            const target = document.querySelector(`#table-${btn.dataset.brand}-uk`);
+            if (target) target.classList.remove("hidden");
+          });
+        });
+      });
+    </script>
+</body>
+</html>

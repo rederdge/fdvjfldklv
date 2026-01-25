@@ -1,0 +1,26 @@
+body {
+    justify-content: center;
+}
+
+header#main {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh; /* Висота хедера, можна змінити за потребою */ }
+
+header#main video {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+header#main .text-center {
+    position: relative;
+    z-index: 10;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.5); /* Напівпрозорий фон для тексту, щоб покращити читабельність блоку */
+    color: white; /* Колір тексту,бажано підлаштувати за потреби опираючись на колір */
+}
